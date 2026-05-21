@@ -45,7 +45,7 @@ exports.login = async (req, res) => {
 
       const user = results[0];
 
-      const passwordIsValid = await bcrypt.compare(password, user.password);
+      const passwordIsValid = await bcrypt.compare(password, user.password);  
 
       if (!passwordIsValid) {
         return res.render('index', {
