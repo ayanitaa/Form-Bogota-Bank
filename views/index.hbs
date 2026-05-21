@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banca Virtual</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="bank-login-page">
+
+  <div class="bank-login-layout">
+
+    <section class="bank-login-left">
+      <div class="bank-login-content">
+
+        <div class="bank-logo">
+          <img src="/img/logo/logo_azul.svg" alt="Bank Logo">
+        </div>
+
+        <h1 class="bank-login-title">Bienvenido a tu Banca Virtual</h1>
+
+        <div class="info-banner-login">
+          <img src="/img/login form/chica banca virtual.png" alt="Asistente">
+
+          <div class="info-banner-text">
+            <p>¿Nunca has ingresado a Banca Virtual?</p>
+            <span>Aquí te decimos cómo hacerlo ›</span>
+          </div>
+        </div>
+
+        <div class="login-card-bank">
+
+          <div class="login-tabs-bank">
+          
+            <div class="login-tab active" id="tabLogin">
+              Iniciar sesión
+            </div>
+          
+            <div class="login-tab" id="tabRegister">
+              Registrarme
+            </div>
+          
+          </div>
+
+          <div class="login-help-box">
+            Estás ingresando con tu clave segura. <br>
+            Selecciona ‘Tarjeta Débito’ para cambiar el <br>
+            tipo de ingreso.
+          </div>
+
+          <form id="loginForm" action="/auth/login" method="post" class="bank-form form-show">
+
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="Ingresa tu email"
+              required
+            >
+
+            <label>Password</label>
+            
+            <div class="password-container">
+            
+              <input type="password" name="password" id="password" placeholder="Ingresa tu contraseña" minlength="8" required>
+            
+              <i class="fa-regular fa-eye password-eye" id="togglePassword"></i>
+            
+            </div>
+
+            <label>Confirmar Password</label>
+            
+            <div class="password-container">
+            
+              <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirma tu contraseña" minlength="8"
+                required>
+            
+              <i class="fa-regular fa-eye password-eye" id="toggleConfirmPassword"></i>
+            
+            </div>
+
+            <button type="submit" class="bank-submit" id="loginButton" disabled>
+              Ingresar
+            </button>
+
+            {{#if message}}
+              <div class="login-alert">
+                {{message}}
+              </div>
+            {{/if}}
+
+            <div class="bank-links">
+              <a href="#">Registrarme <i class="fa-solid fa-chevron-right"></i></a>
+              <a href="#">Olvidé mi clave <i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+
+          </form>
+          <form action="/auth/register" method="post" class="bank-form form-hidden" id="registerForm">
+          
+            <label>Nombre</label>
+          
+            <input type="text" name="name" placeholder="Ingresa tu nombre" id="registerName" required>
+          
+            <label>Email</label>
+          
+            <input type="email" name="email" placeholder="Ingresa tu email" id="registerEmail" required>
+          
+            <label>Password</label>
+          
+            <div class="password-container">
+          
+<div class="password-container">
+
+  <input type="password" name="password" placeholder="Ingresa tu contraseña" minlength="8" id="registerPassword"
+    required>
+
+  <i class="fa-regular fa-eye password-eye" id="toggleRegisterPassword"></i>
+
+</div>
+            </div>
+          
+            <label>Confirmar Password</label>
+          
+            <div class="password-container">
+          
+<div class="password-container">
+
+  <input type="password" name="confirmPassword" placeholder="Confirma tu contraseña" minlength="8"
+    id="registerConfirmPassword" required>
+
+  <i class="fa-regular fa-eye password-eye" id="toggleRegisterConfirmPassword"></i>
+
+</div>
+            </div>
+          
+            <button type="submit" class="bank-submit" id="registerButton" disabled>
+              Registrarme
+            </button>
+          
+            {{#if messageRegister}}
+            <div class="login-alert">
+              {{messageRegister}}
+            </div>
+            {{/if}}
+          
+          </form>
+        </div>
+
+        <div class="bank-recaptcha">
+Este sitio está protegido por reCAPTCHA y aplican las políticas de privacidad y los términos de servicio de Google.        </div>
+
+      </div>
+    </section>
+
+    <section class="bank-login-right">
+
+      <div class="promo-login-card">
+        <img src="/img/login form/cuenta facil.png" alt="Cuenta Fácil">
+      </div>
+
+      <div class="quick-access-login">
+      
+        <button class="nav-btn-login left" id="loginCardsLeft" type="button">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      
+        <div class="cards-wrapper-login" id="loginCardsWrapper">
+      
+          <div class="cards-container-login" id="loginCardsContainer">
+      
+            <div class="quick-login-card">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Configuración de seguridad</span>
+            </div>
+      
+            <div class="quick-login-card">
+              <i class="fa-solid fa-piggy-bank"></i>
+              <span>Solicitar un producto</span>
+            </div>
+      
+            <div class="quick-login-card">
+              <i class="fa-solid fa-headset"></i>
+              <span>Atención al cliente</span>
+            </div>
+      
+            <div class="quick-login-card">
+              <i class="fa-solid fa-ticket"></i>
+              <span>Solicitar un turno digital</span>
+            </div>
+      
+            <div class="quick-login-card">
+              <i class="fa-solid fa-headset"></i>
+              <span>Buscar cajeros y oficinas</span>
+            </div>
+      
+          </div>
+      
+        </div>
+      
+        <button class="nav-btn-login right" id="loginCardsRight" type="button">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const loginButton = document.getElementById('loginButton');
+
+    function validarFormulario() {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+      const confirmPassword = confirmPasswordInput.value.trim();
+
+      const camposLlenos = email !== '' && password !== '' && confirmPassword !== '';
+      const passwordsCoinciden = password === confirmPassword;
+
+      loginButton.disabled = !(camposLlenos && passwordsCoinciden);
+    }
+
+    validarFormulario();
+
+    emailInput.addEventListener('input', validarFormulario);
+    passwordInput.addEventListener('input', validarFormulario);
+    confirmPasswordInput.addEventListener('input', validarFormulario);
+  </script>
+
+  <script>
+  const togglePassword = document.getElementById('togglePassword');
+  const passwordField = document.getElementById('password');
+
+  togglePassword.addEventListener('click', () => {
+
+    const type =
+      passwordField.getAttribute('type') === 'password'
+      ? 'text'
+      : 'password';
+
+    passwordField.setAttribute('type', type);
+
+    togglePassword.classList.toggle('fa-eye');
+    togglePassword.classList.toggle('fa-eye-slash');
+  });
+
+  const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+  const confirmPasswordField = document.getElementById('confirmPassword');
+
+  toggleConfirmPassword.addEventListener('click', () => {
+
+    const type =
+      confirmPasswordField.getAttribute('type') === 'password'
+      ? 'text'
+      : 'password';
+
+    confirmPasswordField.setAttribute('type', type);
+
+    toggleConfirmPassword.classList.toggle('fa-eye');
+    toggleConfirmPassword.classList.toggle('fa-eye-slash');
+  });
+</script>
+
+<script>
+
+  const toggleRegisterPassword =
+    document.getElementById('toggleRegisterPassword');
+
+  const registerPasswordField =
+    document.getElementById('registerPassword');
+
+  toggleRegisterPassword.addEventListener('click', () => {
+
+    const type =
+      registerPasswordField.getAttribute('type') === 'password'
+      ? 'text'
+      : 'password';
+
+    registerPasswordField.setAttribute('type', type);
+
+    toggleRegisterPassword.classList.toggle('fa-eye');
+    toggleRegisterPassword.classList.toggle('fa-eye-slash');
+
+  });
+
+  const toggleRegisterConfirmPassword =
+    document.getElementById('toggleRegisterConfirmPassword');
+
+  const registerConfirmPasswordField =
+    document.getElementById('registerConfirmPassword');
+
+  toggleRegisterConfirmPassword.addEventListener('click', () => {
+
+    const type =
+      registerConfirmPasswordField.getAttribute('type') === 'password'
+      ? 'text'
+      : 'password';
+
+    registerConfirmPasswordField.setAttribute('type', type);
+
+    toggleRegisterConfirmPassword.classList.toggle('fa-eye');
+    toggleRegisterConfirmPassword.classList.toggle('fa-eye-slash');
+
+  });
+
+</script>
+
+<script>
+
+  const loginCardsContainer =
+    document.getElementById("loginCardsContainer");
+
+  const loginCardsRight =
+    document.getElementById("loginCardsRight");
+
+  const loginCardsLeft =
+    document.getElementById("loginCardsLeft");
+
+  const cardStep = 168;
+
+  loginCardsRight.addEventListener("click", () => {
+
+    loginCardsContainer.scrollBy({
+      left: cardStep,
+      behavior: "smooth"
+    });
+
+    loginCardsLeft.style.display = "flex";
+
+  });
+
+  loginCardsLeft.addEventListener("click", () => {
+
+    loginCardsContainer.scrollBy({
+      left: -cardStep,
+      behavior: "smooth"
+    });
+
+    setTimeout(() => {
+
+      if (loginCardsContainer.scrollLeft <= 10) {
+        loginCardsLeft.style.display = "none";
+      }
+
+    }, 400);
+
+  });
+
+</script>
+
+<script>
+  const tabLogin = document.getElementById('tabLogin');
+  const tabRegister = document.getElementById('tabRegister');
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+
+  tabLogin.addEventListener('click', () => {
+    tabLogin.classList.add('active');
+    tabRegister.classList.remove('active');
+
+    loginForm.classList.remove('form-hidden');
+    registerForm.classList.add('form-hidden');
+  });
+
+  tabRegister.addEventListener('click', () => {
+    tabRegister.classList.add('active');
+    tabLogin.classList.remove('active');
+
+    registerForm.classList.remove('form-hidden');
+    loginForm.classList.add('form-hidden');
+  });
+</script>
+
+{{#if showRegister}}
+<script>
+  tabRegister.click();
+</script>
+{{/if}}
+
+<script>
+
+  const registerName =
+    document.getElementById('registerName');
+
+  const registerEmail =
+    document.getElementById('registerEmail');
+
+  const registerPassword =
+    document.getElementById('registerPassword');
+
+  const registerConfirmPassword =
+    document.getElementById('registerConfirmPassword');
+
+  const registerButton =
+    document.getElementById('registerButton');
+
+  function validateRegisterForm() {
+
+    const name =
+      registerName.value.trim();
+
+    const email =
+      registerEmail.value.trim();
+
+    const password =
+      registerPassword.value.trim();
+
+    const confirmPassword =
+      registerConfirmPassword.value.trim();
+
+    const allFields =
+      name !== '' &&
+      email !== '' &&
+      password !== '' &&
+      confirmPassword !== '';
+
+    const samePasswords =
+      password === confirmPassword;
+
+    registerButton.disabled = !allFields;
+
+  }
+
+  validateRegisterForm();
+
+  registerName.addEventListener(
+    'input',
+    validateRegisterForm
+  );
+
+  registerEmail.addEventListener(
+    'input',
+    validateRegisterForm
+  );
+
+  registerPassword.addEventListener(
+    'input',
+    validateRegisterForm
+  );
+
+  registerConfirmPassword.addEventListener(
+    'input',
+    validateRegisterForm
+  );
+
+  // LIMPIAR FORMULARIO
+  registerForm.addEventListener('submit', () => {
+
+    setTimeout(() => {
+
+      registerForm.reset();
+
+      registerButton.disabled = true;
+
+      tabLogin.click();
+
+    }, 100);
+
+  });
+
+</script>
+
+{{#if registerToast}}
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div
+      id="registerToast"
+      class="toast align-items-center text-bg-success border-0"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <div class="d-flex">
+        <div class="toast-body">
+          El usuario: {{toastName}}, con correo: {{toastEmail}} se ha registrado exitosamente!
+        </div>
+
+        <button
+          type="button"
+          class="btn-close btn-close-white me-2 m-auto"
+          data-bs-dismiss="toast"
+          aria-label="Close"
+        ></button>
+      </div>
+    </div>
+  </div>
+{{/if}}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{{#if registerToast}}
+  <script>
+    const registerToastElement =
+      document.getElementById('registerToast');
+
+    const registerToast =
+      new bootstrap.Toast(registerToastElement, {
+        autohide: false
+      });
+
+    registerToast.show();
+
+    registerToastElement.addEventListener('hidden.bs.toast', () => {
+      window.location.href = '/';
+    });
+  </script>
+{{/if}}
+
+</body>
+</html>
